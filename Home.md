@@ -10,7 +10,7 @@ The main window of SwisTrack consists of three parts:
 * The <b>component list</b> at the bottom shows the currently selected components and their status. At the right of this list, you'll find two buttons to add or remove components, and two buttons to change the order of the components.
 * The <b>configuration panel</b> at the right allows you to configure the selected component.
 
-In addition, SwisTrack shows a [[SwisTrack/The Timeline|timeline]] at the very bottom of the window.
+In addition, SwisTrack shows a timeline at the very bottom of the window.
 
 ![SwisTrack42](https://user-images.githubusercontent.com/24236067/159261389-449e51f7-246f-4431-87bf-72a85137ffcf.png)
 
@@ -50,7 +50,7 @@ Before you start your experiment, activate the <b>Productive</b> button. This re
 
 Productive mode has two main differences as compared to testing mode:
 * In productive mode, SwisTrack <i>never resets the components automatically</i>. Therefore, only a subset of the configuration parameters are available any more, namely those which do not change the processing completely. For example, you can still adjust the exposure time of a camera, but you cannot change from color to grayscale mode. In addition, it is not possible to add, remove or reorder components in productive mode.
-* Output components only write data to the file during productive mode. Hence, your the files contain the data of your experiments only. (Some other components also make slight differences between testing and productive mode. Refer to the [[SwisTrack/ComponentList|component documentation]] for details.)
+* Output components only write data to the file during productive mode. Hence, your the files contain the data of your experiments only. (Some other components also make slight differences between testing and productive mode. Refer to the component documentation for details.)
 
 # The Display
 
@@ -76,7 +76,7 @@ The black bar below the display indicates status information, such as the frame 
 
 As a side note, the displayed image is not always the last processed image. The status information shown here belong to the displayed image.
 
-## Display Speed Considerations
+## Speed Considerations
 
 Displaying an image on the screen requires some processing and therefore steals some CPU time. If you want to get the maximum performance out of your system, and don't need any display, then choose <i>No display (maximum speed)</i> from the list.
 
