@@ -14,7 +14,7 @@ In addition, SwisTrack shows a [[SwisTrack/The Timeline|timeline]] at the very b
 
 [[Image:MainWindow-Empty.png|SwisTrack's main window]]
 
-# Editing the Component List
+# Component List
 
 To add a component, click the <b>plus (+)</b> button on the right of the component list. A dialog will appear and allow you to select a component. Note that the available components are grouped by their category, and you'll often need a component of each category, in the order the categories are listed here.
 
@@ -28,7 +28,7 @@ Obviously, you first have to write something to a channel before you can read or
 
 In the column right after the component name, you may also see some <i>T</i>'s. These components include a trigger mechanism (which may be active or not), i.e. they tell SwisTrack when to process the next frame. A setup must have at least one trigger.
 
-# Configuring and Testing your Setup
+## Configuring and Testing your Setup
 
 Once your component list contains a valid setup, you can process one frame by pressing the <b>Step</b> button in the toolbar. This invokes each component in the order they are listed and displays the selected image (i.e. the output of the selected component). Once the frame is processed, the component list indicates the duration of each component, and perhaps error messages. (If you just added some components, it is quite likely that one or the other component will raise an error. You may have to configure them first.) Whenever an error occurs, SwisTrack stops the execution of the frame at that point and doesn't call the subsequent components.
 
@@ -40,7 +40,7 @@ While the <b>Step</b> button processes one frame, the <b>Run</b> button processe
 
 Finally, the <b>Reset</b> button allows you to reset all components. Most of the time, SwisTrack finds out automatically when the setup must be restarted (especially when you change the configuration of a component), but there are cases where you want to do that explicitly. When you hit the <b>Reset</b> button, all components are adviced to completely reset their internal state and reload the configuration. This zeroes the frame counter and deletes the track history, for example.
 
-# Running an Experiment
+## Running an Experiment
 
 Once your setup is properly configured and working, you probably want to use it for your experiments. This is where the <b>Productive</b> button enters the game.
 
@@ -50,10 +50,70 @@ Productive mode has two main differences as compared to testing mode:
 * In productive mode, SwisTrack <i>never resets the components automatically</i>. Therefore, only a subset of the configuration parameters are available any more, namely those which do not change the processing completely. For example, you can still adjust the exposure time of a camera, but you cannot change from color to grayscale mode. In addition, it is not possible to add, remove or reorder components in productive mode.
 * Output components only write data to the file during productive mode. Hence, your the files contain the data of your experiments only. (Some other components also make slight differences between testing and productive mode. Refer to the [[SwisTrack/ComponentList|component documentation]] for details.)
 
-# More Information
+# The Display
 
-Now that you know the basics, you may want to have a closer look at the following chapters:
+One of the powerful features of SwisTrack is its real-time display, which allows you to watch the output of every component. Some components even allow you to check out input images or intermediate processing steps.
 
-* [[SwisTrack/The Timeline|The Timeline]]
-* [[SwisTrack/Examples|Configuration Examples]]
-* [[SwisTrack/Components|List of all Components]]
+When you click on a component, the display in the main window automatically switches to the output of the selected component. However, you can at any time switch to another display by clicking on the yellow title. Most components provide one display (the output), but some even provide several different displays. (Very few components actually don't provide any display. This is the case for cameras that just receive a stream of data which first has to be translated into a real image, for example.)
+
+If your image is too big to be displayed on the screen, you can drag it with the mouse to inspect the hidden parts. You can also zoom out by clicking with the right mouse button on the image and selecting the appropriate zoom level.
+
+## Working with Multiple Displays
+
+Sometimes, it is handy to see several processing steps at the same time. To do that, choose <b>New Display</b> from the <b>View</b> menu. The window that appears has the same functionality as the main display, but doesn't change the display when you click on a component.
+
+## Saving Displayed Images
+
+A right-click on a display provides you two possibilities for storing the image:
+* <b>Save displayed image as ...</b> stores the image as it is displayed on the screen, i.e. with the chosen zoom level. The image is stored as a color image, no matter what type the original image was. All drawings (particles, tracks, text, ...) are retained.
+* <b>Save original image as ...</b> stores the image as it was provided by the component, in the format provided by the component. Note that tracks and particles will not appear on that image.
+
+## Status Information
+
+The black bar below the display indicates status information, such as the frame number of the size, about the displayed image.
+
+As a side note, the displayed image is not always the last processed image. The status information shown here belong to the displayed image.
+
+## Display Speed Considerations
+
+Displaying an image on the screen requires some processing and therefore steals some CPU time. If you want to get the maximum performance out of your system, and don't need any display, then choose <i>No display (maximum speed)</i> from the list.
+
+Displaying an image on the screen is done in two steps:
+- The component makes a copy of the image it wants to show. This time adds to the processing time (step duration) of the component.
+- Once the frame is completely processed, this copy is scaled, converted into a screen image and finally rendered on the screen. This usually takes up much more time than simply copying the image, but does not add to the processing time of the component.
+
+Giving exact numbers is impossible here, as this heavily depends on your hardware and scales almost linearly with the number of pixels of the image. In a simple scenario with not a lot of image processing, however, displaying the image accounts for a significant amount of the whole processing time.
+
+# Timeline
+
+At at the bottom of the main window, SwisTrack displays a timeline with an evolution of its state (running, not running, productive mode, normal mode) and the frame processing steps. This not only allows you to see at a glance what Swistrack is doing, but also to find out where your CPU power is burnt.
+
+By default, SwisTrack records all important events for approximately one second, and displays them afterwards. Hence, what you see in the timeline corresponds to what SwisTrack was doing <i>one second ago</i>.
+
+## Elements on the Timeline
+
+The following elements are drawn on the timeline:
+* The ruler in the background indicates the milliseconds (ms) from the time recording of that particular timeline has started.
+* While SwisTrack is running (<i>Run</i> button pressed), the otherwise white background changes to light gray.
+* The lower third of the bar indicates whether SwisTrack is in testing mode (gray) or productive mode (green).
+* The blue boxes in the middle represent the steps. Each box corresponds to the processing time of one component. The box of the selected component is highlighted in red. 
+* Black vertical lines indicate leap times, but only few components set leap times.
+
+## Changing View and Update Rate
+
+The context menu that appear if you right-click on the timeline allows you zoom in and out. This is useful to check out the timings more precisely. You can also drag the timeline left and right with your mouse pointer.
+
+The same context menu also allows you to choose between three update rates: 10 seconds, 1 second (default) and manual update. The 10 second update rate is useful when working with low trigger frequencies. The manual update option allows you to define start and end of an acquisition by double-clicking (anywhere) on the timeline. Double-clicking actually stops the acquisition to displays the acquired events, and starts a new acquisition at the same time.
+
+Note that SwisTrack only records the first 1000 events per acquisition. Hence, when using long slow update rates, SwisTrack may display a "Timeline memory exhausted." message in the timeline.
+
+## Saving the Timeline
+
+To save the timeline, right-click on the timeline and choose "Save timeline as ...". The timeline is stored as a text file, with one event per line. Each event contains the following information, separated by tabs:
+- Time (seconds from acquisition start, double precision)
+- Type of event (string)
+- Component name (string), if the event is associated with a component
+
+## Speed Considerations
+
+Recording events has a very low CPU overhead and therefore cannot be switched off. If you want to switch off drawing the timeline, simply switch to manual update mode.
