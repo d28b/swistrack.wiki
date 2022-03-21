@@ -1,6 +1,6 @@
-SwisTrack uses a list of so-called <b>components</b> to process images. Each component is in charge of a specific processing step, e.g. image acquisition, background subtraction, thresholding, or blob detection. Getting the right result is a matter of putting the right components together - in the right order, of course. Each component can be configured, and SwisTrack provides a great interface to do this in real time, while showing all intermediate processing results.
+SwisTrack 4 is a software for tracking robots, humans, animals and objects using a camera or a recorded video as input source. It uses Intel's OpenCV library (4.5) for fast image processing and contains interfaces for USB cameras and AVI files.
 
-This page tells you how to add and remove components, and how to configure them. If you want to know what components you should use for your task, have a look at the [[SwisTrack/Examples|examples]] section. A reference of all components is available on the [[SwisTrack/Components|component list]] page.
+SwisTrack is an open-source project hosted on GitHub. It is written in C++ and easily extensible through components (plug-ins).
 
 # Main Window
 
@@ -15,6 +15,8 @@ In addition, SwisTrack shows a [[SwisTrack/The Timeline|timeline]] at the very b
 ![SwisTrack42](https://user-images.githubusercontent.com/24236067/159261389-449e51f7-246f-4431-87bf-72a85137ffcf.png)
 
 # Component List
+
+SwisTrack uses a list of so-called <b>components</b> to process images. Each component is in charge of a specific processing step, e.g. image acquisition, background subtraction, thresholding, or blob detection. Getting the right result is a matter of putting the right components together - in the right order, of course. Each component can be configured, and SwisTrack provides a great interface to do this in real time, while showing all intermediate processing results.
 
 To add a component, click the <b>plus (+)</b> button on the right of the component list. A dialog will appear and allow you to select a component. Note that the available components are grouped by their category, and you'll often need a component of each category, in the order the categories are listed here.
 
