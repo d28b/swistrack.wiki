@@ -18,7 +18,7 @@ To connect to SwisTrack, launch HyperTerminal and select "TCP / IP Winsock" in t
 
 If you are connecting from another computer, you may have to configure the firewall on the computer SwisTrack is running on to allow incoming connections on port 3000.
 
-If you perform a step in SwisTrack now, with at least one output component (e.g. the [[SwisTrack/ComponentList/OutputParticles|Output Particles]] component) active, you will see a couple of lines appearing in the HyperTerminal window.
+If you perform a step in SwisTrack now, with at least one output component (e.g. the Output Particles component) active, you will see a couple of lines appearing in the HyperTerminal window.
 
 ![HyperTerminalOutput](https://user-images.githubusercontent.com/24236067/159264316-63a0faa0-572f-489d-b14c-6e35abb0882c.png)
 
@@ -34,49 +34,43 @@ All messages start with a $ sign, and end with a <CR><LF> (char 13 or 0xD, follo
 
 ### Sample Code
 
-Sample code for parsing NMEA messages in various programming languages is available in the [[SwisTrack/Examples/OutputProcessing|Examples/OutputProcessing]] folder of the SwisTrack SVN tree.
+Sample code for parsing NMEA messages in various programming languages is available in the Examples/OutputProcessing folder.
 
 ## Message Types
 
-Output components are free to define their own message types. The documentation of these types is available on the corresponding output component description.
+Output components are free to define their own message types. The documentation of these types is available on the corresponding output component description. Additionally, SwisTrack provides some built-in message types.
 
-Additionally, SwisTrack provides some built-in message types:
-
-- SUBSCRIBE
-Tells SwisTrack to only send messages of a certain type, instead of all messages. For example, to receive only STEP_START and STEP_STOP messages, send the following message to SwisTrack:
+<b>$SUBSCRIBE</b> tells SwisTrack to only send messages of a certain type, instead of all messages. For example, to receive only STEP_START and STEP_STOP messages, send the following message to SwisTrack:
 <pre>$SUBSCRIBE,STEP_START,STEP_STOP</pre>
 To receive all messages again, send
 <pre>$SUBSCRIBE</pre>
 
-- STEP
-Executes a step, as if you had clicked on the <i>Step</i> button in the toolbar. Example:
+<b>$STEP</b> executes a step, as if you had clicked on the <i>Step</i> button in the toolbar:
 <pre>$STEP</pre>
 
-- RUN
-Sets the running mode. Examples:
-<pre>$RUN,true          or          $RUN,false</pre>
+<b>$RUN</b> sets the running mode. Accepted values are <i>true</i> and <i>false</i>:
+<pre>$RUN,true</pre>
 
-- START
-: Starts the pipeline in testing or production mode mode. Examples
-: <pre>$START          or          $START,production</pre>
-; STOP
-: Stops the pipeline. Example: 
-: <pre>$STOP</pre>
-; RELOADCONFIGURATION
-: Reloads the configuration. Example: 
-: <pre>$RELOADCONFIGURATION</pre>
-; BROADCAST
-: Broadcasts a message to all SwisTrack clients. The first argument becomes the message type of the broadcasted message. This is useful if you want to insert information (e.g. state information) from another program. For example, your main experiment control program may broadcast the start of an experiment with
-: <pre>$BROADCAST,EXPERIMENT_START,some_parameters</pre>
+<b>$START</b> starts the pipeline in testing or production mode mode:
+<pre>$START          or          $START,production</pre>
+
+<b>$STOP</b> stops the pipeline:
+<pre>$STOP</pre>
+
+<b>$RELOADCONFIGURATION</b> Reloads the configuration:
+<pre>$RELOADCONFIGURATION</pre>
+
+<b>$BROADCAST</b> broadcasts a message to all SwisTrack clients. The first argument becomes the message type of the broadcasted message. This is useful if you want to insert information (e.g. state information) from another program. For example, your main experiment control program may broadcast the start of an experiment with
+<pre>$BROADCAST,EXPERIMENT_START,some_parameters</pre>
 
 ## Interfacing SwisTrack from Linux or Mac OS X
 
-The simplest way to log or process data from SwisTrack is to pipe the output into a [[w:Perl|Perl]] or a [[w:Python|Python]] script (or any other script language you like). If your version of bash supports /dev/tcp, then you could write
+The simplest way to log or process data from SwisTrack is to pipe the output into a Python script (or any other scripting language you like). If your version of bash supports /dev/tcp, then you could write
 <pre>./my-filter-script.pl &lt; /dev/tcp/HOSTNAME/3000</pre>
 You can use <i>netcat</i> as well:
-<pre>nc HOSTNAME 3000 | ./my-filter-script.pl</pre>
+<pre>nc HOSTNAME 3000 | ./my-filter-script.py</pre>
 Sometimes, it is useful to write all data into a log file at the same time. To do this, you can sqeeze in <i>tee</i>:
-<pre>nc HOSTNAME 3000 | tee mylogfile.txt | ./my-filter-script.pl</pre>
+<pre>nc HOSTNAME 3000 | tee mylogfile.txt | ./my-filter-script.py</pre>
 
 If you also need to send commands to SwisTrack, then you have to open your own TCP connection from your script.
 
