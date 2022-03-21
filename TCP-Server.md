@@ -38,22 +38,25 @@ Sample code for parsing NMEA messages in various programming languages is availa
 
 ## Message Types
 
-Output components are free to define their own message types. The documentation of these types is available on the corresponding [[SwisTrack/Components|output component description]].
+Output components are free to define their own message types. The documentation of these types is available on the corresponding output component description.
 
 Additionally, SwisTrack provides some built-in message types:
 
-; SUBSCRIBE
-: Tells SwisTrack to only send messages of a certain type, instead of all messages. For example, to receive only STEP_START and STEP_STOP messages, send the following message to SwisTrack:
-: <pre>$SUBSCRIBE,STEP_START,STEP_STOP</pre>
-: To receive all messages again, send
-: <pre>$SUBSCRIBE</pre>
-; STEP
-: Executes a step, as if you had clicked on the <i>Step</i> button in the toolbar. Example:
-: <pre>$STEP</pre>
-; RUN
-: Sets the running mode. Examples:
-: <pre>$RUN,true          or          $RUN,false</pre>
-; START
+- SUBSCRIBE
+Tells SwisTrack to only send messages of a certain type, instead of all messages. For example, to receive only STEP_START and STEP_STOP messages, send the following message to SwisTrack:
+<pre>$SUBSCRIBE,STEP_START,STEP_STOP</pre>
+To receive all messages again, send
+<pre>$SUBSCRIBE</pre>
+
+- STEP
+Executes a step, as if you had clicked on the <i>Step</i> button in the toolbar. Example:
+<pre>$STEP</pre>
+
+- RUN
+Sets the running mode. Examples:
+<pre>$RUN,true          or          $RUN,false</pre>
+
+- START
 : Starts the pipeline in testing or production mode mode. Examples
 : <pre>$START          or          $START,production</pre>
 ; STOP
@@ -69,7 +72,7 @@ Additionally, SwisTrack provides some built-in message types:
 ## Interfacing SwisTrack from Linux or Mac OS X
 
 The simplest way to log or process data from SwisTrack is to pipe the output into a [[w:Perl|Perl]] or a [[w:Python|Python]] script (or any other script language you like). If your version of bash supports /dev/tcp, then you could write
-<pre>./my-filter-script.pl < /dev/tcp/HOSTNAME/3000</pre>
+<pre>./my-filter-script.pl &lt; /dev/tcp/HOSTNAME/3000</pre>
 You can use <i>netcat</i> as well:
 <pre>nc HOSTNAME 3000 | ./my-filter-script.pl</pre>
 Sometimes, it is useful to write all data into a log file at the same time. To do this, you can sqeeze in <i>tee</i>:
