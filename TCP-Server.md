@@ -7,7 +7,7 @@ If you have <i>netcat</i> installed on your system, type
 to open a TCP connection to SwisTrack. Netcat will print messages from SwisTrack on your terminal, and send everything you type back to SwisTrack. (You could use <i>telnet</i> as well, although telnet does more than just opening a TCP connection.) 
 
 If you are using a recent version of bash, you can also type
-<pre>cat < /dev/tcp/HOSTNAME/3000</pre>
+<pre>cat &lt; /dev/tcp/HOSTNAME/3000</pre>
 on your bash shell to read all messages from SwisTrack. Note that this just prints messages from SwisTrack on your terminal, but doesn't send what you type.
 
 ## Testing the Connection on Windows
