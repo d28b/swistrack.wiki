@@ -12,7 +12,7 @@ The main window of SwisTrack consists of three parts:
 
 In addition, SwisTrack shows a [[SwisTrack/The Timeline|timeline]] at the very bottom of the window.
 
-[[Image:MainWindow-Empty.png|SwisTrack's main window]]
+![SwisTrack42](https://user-images.githubusercontent.com/24236067/159261389-449e51f7-246f-4431-87bf-72a85137ffcf.png)
 
 # Component List
 
